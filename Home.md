@@ -17,13 +17,13 @@ Current work is being done based on DDK 1.14.3699939. The plan is to
 
 How to build current work-in-progress:
 
-git checkout -B work-pvr114 letux/latest-pvr
-git merge letux/omap-pvr
-git merge letux/omap-soc-glue
-...add compatible = "ti,omap3-gpu", "ti,sgx", "ti,omap-omap3630-sgx530-125", "img,sgx530-125"; to arch/arm/boot/dts/omap36xx.dtsi
-echo CONFIG_SGX=y >>arch/arm/configs/omap2plus_defconfig
-echo CONFIG_SGX_114 >>arch/arm/configs/omap2plus_defconfig
-echo CONFIG_SGX_OMAP=m >>arch/arm/configs/omap2plus_defconfig
+    git checkout -B work-pvr114 letux/latest-pvr
+    git merge letux/omap-pvr
+    git merge letux/omap-soc-glue
+    ...add compatible = "ti,omap3-gpu", "ti,sgx", "ti,omap-omap3630-sgx530-125", "img,sgx530-125"; to arch/arm/boot/dts/omap36xx.dtsi
+    echo CONFIG_SGX=y >>arch/arm/configs/omap2plus_defconfig
+    echo CONFIG_SGX_114 >>arch/arm/configs/omap2plus_defconfig
+    echo CONFIG_SGX_OMAP=m >>arch/arm/configs/omap2plus_defconfig
 make
 
 This should build multiple kernel modules but DT will load the right one by matching ti,omap-omap3630-sgx530-125.
