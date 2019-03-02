@@ -24,6 +24,6 @@ How to build current work-in-progress:
     echo CONFIG_SGX=y >>arch/arm/configs/omap2plus_defconfig
     echo CONFIG_SGX_114 >>arch/arm/configs/omap2plus_defconfig
     echo CONFIG_SGX_OMAP=m >>arch/arm/configs/omap2plus_defconfig
-make
+    make
 
 This should build multiple kernel modules but DT will load the right one by matching ti,omap-omap3630-sgx530-125.
