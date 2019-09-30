@@ -11,17 +11,19 @@ Current work is being done based on DDK 1.14.3699939. The plan is to
 2. make it compile within the kernel tree for sunxi, jz4780, cedarview, poulsbo (tbd)
 2. make it load on omap5 (done)
 3. make it successfully download the firmware and successfully run gles1test1 on omap5 (done)
-4. make it successfully download the firmware on other omap (tbd)
+4. make it successfully download the firmware on other omap (omap3, am335x, omap4)
 5. rework the driver module so that we read more config information from device tree and do not need separate builds for each combination of SoC and SGX version/variant (tbd)
 6. clean up so that it can be accepted into drivers/staging
 
 How to build current work-in-progress:
 
     git checkout -B work-pvr114 letux-pvr
+    echo CONFIG_STAGING=y >>arch/arm/configs/omap2plus_defconfig
+    echo CONFIG_PREEMPT=y >>arch/arm/configs/omap2plus_defconfig
     echo CONFIG_SGX=y >>arch/arm/configs/omap2plus_defconfig
     echo CONFIG_SGX_OMAP=m >>arch/arm/configs/omap2plus_defconfig
     echo CONFIG_SGX_114=y >>arch/arm/configs/omap2plus_defconfig
     echo CONFIG_SGX_DRM=y >>arch/arm/configs/omap2plus_defconfig
-    make
+    make omap2plus_defconfig
 
-This should build multiple kernel modules but DT will load the right one by matching ti,omap-omap3630-sgx530-125.
+This should build multiple kernel modules but through DT the kernel will load the right one by matching e.g. "ti,omap-omap3630-sgx530-125".
