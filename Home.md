@@ -8,9 +8,9 @@ For communication, please subscribe and CC: all discussion to the mailing list:
 
   openpvrsgx-devgroup@letux.org
 
-Current work is being done based on DDK 1.14.3699939. The plan is to
+Current work is being done based on DDK 1.17. The plan is to
 1. make it compile within the kernel tree for omap e.g. CONFIG_SGX=y, CONFIG_SGX_114, CONFIG_SGX_OMAP=m (done)
-2. make it compile within the kernel tree for sunxi, jz4780, cedarview, poulsbo (tbd)
+2. make it compile within the kernel tree for sunxi, jz4780, cedarview, poulsbo (partially done)
 2. make it load on omap5 (done)
 3. make it successfully download the firmware and successfully run gles1test1 on omap5 (done)
 4. make it successfully download the firmware on other omap (omap3, am335x, omap4) (done)
@@ -24,7 +24,7 @@ How to build current work-in-progress version:
     echo CONFIG_PREEMPT=y >>arch/arm/configs/omap2plus_defconfig
     echo CONFIG_SGX=y >>arch/arm/configs/omap2plus_defconfig
     echo CONFIG_SGX_OMAP=m >>arch/arm/configs/omap2plus_defconfig
-    echo CONFIG_SGX_114=y >>arch/arm/configs/omap2plus_defconfig
+    echo CONFIG_PVRSGX_1_17_4948957=y >>arch/arm/configs/omap2plus_defconfig
     echo CONFIG_SGX_DRM=y >>arch/arm/configs/omap2plus_defconfig
     make omap2plus_defconfig
 
@@ -35,4 +35,4 @@ Then you can install some user-space binaries and should be able to run successf
 pvrsrvctl --no-module --start
 gles1test1
 
-The current status is that it can be demonstrated on BeagleBone Black (am335x) and Pyra-Handheld (omap5).
+The current status is that it can be demonstrated for example on BeagleBone Black (am335x) and Pyra-Handheld (omap5).
